@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Directory</title>
+    <link rel="stylesheet" href="index.css"/>
+</head>
+<body onload="loadData()">
+    <header>Student Directory</header>
+    <section>
+        <div id="studentdata"></div>
+    </section>
+    <footer>Designed By VARSHA KAKARLAPUDI</footer>
+</body>
+<script>
+    const students = [
+        {id: "S001", name: "Aarav", s1: 60, s2: 75, s3:65, s4:40, s5:80},
+        {id: "S002", name: "Diya", s1: 80, s2: 57, s3:56, s4:97, s5:96},
+        {id: "S003", name: "Rohan", s1: 40, s2: 88, s3:50, s4:97, s5:96},
+        {id: "S004", name: "Kavya", s1: 32, s2: 73, s3:70, s4:97, s5:96},
+        {id: "S005", name: "John", s1: 93, s2: 37, s3:87, s4:97, s5:96},
+        {id: "S006", name: "Priya", s1: 39, s2: 60, s3:78, s4:97, s5:96},
+        {id: "S007", name: "Siddharth", s1: 74, s2: 96, s3:98, s4:97, s5:96},
+        {id: "S008", name: "Ravi", s1: 47, s2: 46, s3:69, s4:76, s5:55},
+        {id: "S009", name: "Rajesh", s1: 58, s2: 68, s3:94, s4:97, s5:96},
+        {id: "S010", name: "Neha", s1: 60, s2: 79, s3:52, s4:97, s5:96},
+        {id: "S011", name: "Aarav", s1: 60, s2: 75, s3:65, s4:40, s5:80},
+        {id: "S012", name: "Diya", s1: 80, s2: 57, s3:56, s4:97, s5:96},
+        {id: "S013", name: "Rohan", s1: 40, s2: 88, s3:50, s4:97, s5:96},
+        {id: "S014", name: "Kavya", s1: 32, s2: 73, s3:70, s4:97, s5:96},
+        {id: "S015", name: "John", s1: 93, s2: 37, s3:87, s4:97, s5:96},
+        {id: "S016", name: "Priya", s1: 39, s2: 60, s3:78, s4:97, s5:96},
+        {id: "S017", name: "Siddharth", s1: 74, s2: 96, s3:98, s4:97, s5:96},
+        {id: "S018", name: "Ravi", s1: 47, s2: 46, s3:69, s4:76, s5:55},
+        {id: "S019", name: "Rajesh", s1: 58, s2: 68, s3:94, s4:97, s5:96},
+        {id: "S020", name: "Neha", s1: 60, s2: 79, s3:52, s4:97, s5:96},
+        {id: "S021", name: "Aarav", s1: 60, s2: 75, s3:65, s4:40, s5:80},
+        {id: "S022", name: "Diya", s1: 80, s2: 57, s3:56, s4:97, s5:96},
+        {id: "S023", name: "Rohan", s1: 40, s2: 88, s3:50, s4:97, s5:96},
+        {id: "S024", name: "Kavya", s1: 32, s2: 73, s3:70, s4:97, s5:96},
+        {id: "S025", name: "John", s1: 93, s2: 37, s3:87, s4:97, s5:96},
+        {id: "S026", name: "Priya", s1: 39, s2: 60, s3:78, s4:97, s5:96},
+        {id: "S027", name: "Siddharth", s1: 74, s2: 96, s3:98, s4:97, s5:96},
+        {id: "S028", name: "Ravi", s1: 47, s2: 46, s3:69, s4:76, s5:55},
+        {id: "S029", name: "Rajesh", s1: 58, s2: 68, s3:94, s4:97, s5:96},
+        {id: "S030", name: "Neha", s1: 60, s2: 79, s3:52, s4:97, s5:96}
+    ];
+    function loadData(){
+        let stable = `<table>
+                        <thead>
+                            <tr>
+                                <th style="width:50px">S#</th>
+                                <th style="width:100px">Student ID</th>
+                                <th style="width:300px">Student Name</th>
+                                <th style="width:75px">S1</th>
+                                <th style="width:75px">S2</th>
+                                <th style="width:75px">S3</th>
+                                <th style="width:75px">S4</th>
+                                <th style="width:75px">S5</th>
+                                <th style="width:75px">Total</th>
+                                <th style="width:75px">Average</th>
+                                <th style="width:75px">Grade</th>
+                                <th></th>
+                            </tr>
+                        </thead>`;
+        for(i=0; i< students.length; i++){
+            const student = students[i];
+            const total = student.s1 + student.s2 + student.s3 + student.s4 + student.s5;
+            const avg = total / 5;
+            
+            let grade = "";
+            if(avg >= 90) grade = "A+";
+            else if(avg >= 80) grade = "A";
+            else if(avg >= 70) grade = "B";
+            else if(avg >= 60) grade = "C";
+            else grade = "Fail";
+
+            stable += `<tr>
+                            <td>${i+1}</td>
+                            <td>${student.id}</td>
+                            <td style="text-align:left">${student.name}</td>
+                            <td>${student.s1}</td>
+                            <td>${student.s2}</td>
+                            <td>${student.s3}</td>
+                            <td>${student.s4}</td>
+                            <td>${student.s5}</td>
+                            <td>${total}</td>
+                            <td>${avg.toFixed(1)}</td>
+                            <td>${grade}</td>
+                            <td></td>
+                        </tr>`;
+        }
+        stable += `</table>`;
+        studentdata.innerHTML = stable;
+    }
+</script>
+</html>
